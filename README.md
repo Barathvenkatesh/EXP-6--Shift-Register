@@ -20,10 +20,50 @@ else Q <= {Q[2:0], sin};   // shift left, sin enters at LSB
 Serial output: sout = Q[3]   (the bit about to be shifted out)
 
 ## Design / RTL Program
+// gedit shift_reg.v
+ 
+module shift_reg (
+    input  wire       clk,   // clock
+    input  wire       rst,   // asynchronous active-high reset
+    input  wire       sin,   // serial input
+    output wire       sout,  // serial output (MSB, about to shift out)
+    output reg  [3:0] Q      // parallel output
+);
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            Q <= 4'b0000;
+        else
+            Q <= {Q[2:0], sin};   // shift left, sin enters at LSB
+    end
+ 
+    assign sout = Q[3];
+endmodule
+
+
+
+
 
 Testbench Program
 
 
+// gedit shift_reg.v
+ 
+module shift_reg (
+    input  wire       clk,   // clock
+    input  wire       rst,   // asynchronous active-high reset
+    input  wire       sin,   // serial input
+    output wire       sout,  // serial output (MSB, about to shift out)
+    output reg  [3:0] Q      // parallel output
+);
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            Q <= 4'b0000;
+        else
+            Q <= {Q[2:0], sin};   // shift left, sin enters at LSB
+    end
+ 
+    assign sout = Q[3];
+endmodule
 
 
 ## Operation / Truth Table
@@ -84,6 +124,8 @@ The design was compiled and simulated using Synopsys VCS, and the functionality 
 ## Output
 
 
+
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-05 at 11 07 44 PM (1)" src="https://github.com/user-attachments/assets/9bb8197d-fe34-4414-a904-92435648beb6" />
 
 ## Viva-Voce Questions
 
